@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Can Buddy</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Can Buddy">
+<meta name="theme-color" content="#1f4fb3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header id="top">
+  <select id="zoneSel" aria-label="Zone"></select>
+  <select id="showSel" aria-label="Show">
+    <option value="">All houses</option><option value="due">Due &amp; overdue</option><option value="flyer">Flyer left, not texting</option>
+    <option value="text">Text customers</option><option value="givers">Have given</option><option value="unvisited">Not visited</option>
+    <option value="ghost">Never answered</option></select>
+  <div class="spacer"></div>
+  <button id="undoBtn" class="undo" title="Undo recent changes" hidden>↶</button>
+  <button id="syncBtn" class="sync" title="Cloud backup"><span class="dot"></span><span class="txt">Saved</span></button>
+</header>
+
+<main>
+  <section id="view-map" class="view active">
+    <canvas id="map"></canvas>
+    <div id="sessBar" class="sessbar"></div>
+    <div id="routeChip" class="routechip" hidden></div>
+    <div id="modeBar" class="modebar" hidden><span class="msg"></span><button class="btn small" id="modeDone">Done</button></div>
+    <div class="fabs">
+      <button class="fab" id="fabLocate" title="Where am I">◎</button>
+      <button class="fab" id="fabAreas" title="Show zones and sectors">▢</button>
+      <button class="fab" id="fabLegend" title="What the symbols mean">?</button>
+    </div>
+  </section>
+  <section id="view-due" class="view scroll"></section>
+  <section id="view-areas" class="view scroll"></section>
+  <section id="view-stats" class="view scroll"></section>
+  <section id="view-more" class="view scroll"></section>
+</main>
+
+<nav id="tabs">
+  <button data-view="map" class="active"><span class="i">🗺️</span>Map</button>
+  <button data-view="due"><span class="i">⏰</span>Due<b id="dueBadge" class="badge" hidden></b></button>
+  <button data-view="areas"><span class="i">🧭</span>Sectors</button>
+  <button data-view="stats"><span class="i">📊</span>Stats</button>
+  <button data-view="more"><span class="i">⚙️</span>More</button>
+</nav>
+
+<div id="sheet" class="sheet" hidden><div class="grab"></div><div class="sheet-body"></div></div>
+<div id="modal" class="modal" hidden><div class="modal-card"></div></div>
+<div id="toast" class="toast" hidden></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
